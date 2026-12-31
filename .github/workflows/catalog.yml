@@ -1,7 +1,7 @@
 name: Capture historical catalog
 on:
   schedule:
-    - cron: '17 4 * * *'
+    - cron: '7,22,37,52 * * * *'
   workflow_dispatch:
 permissions:
   contents: write
