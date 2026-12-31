@@ -1,32 +1,56 @@
 name: Capture historical catalog
+run-name: "Capture historical catalog (${{ github.event_name }})"
+
 on:
-  schedule:
-    - cron: '11 4 * * *'
   workflow_dispatch:
+  schedule:
+    - cron: "11 4 * * *"
+  push:
+    branches: [master]
+    paths:
+      - ".github/workflows/catalog.yml"
+      - "capture_catalog.py"
+
 permissions:
   contents: write
+
 concurrency:
   group: radio-tracklist
   cancel-in-progress: false
+
 jobs:
   capture:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: ${{ github.event.repository.default_branch }}
+          ref: master
       - uses: actions/setup-python@v5
         with:
-          python-version: '3.11'
-      - run: python capture_catalog.py
-      - name: Commit catalog
+          python-version: "3.11"
+      - name: Record trigger
         run: |
-          git config user.name 'github-actions[bot]'
-          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add catalog
-          if ! git diff --cached --quiet; then
-            git commit -m 'Update historical catalog'
-            git pull --rebase
-            git push
+          echo "Event: $GITHUB_EVENT_NAME" >> "$GITHUB_STEP_SUMMARY"
+          echo "Started (UTC): $(date -u +%FT%TZ)" >> "$GITHUB_STEP_SUMMARY"
+      - name: Fetch metadata
+        run: |
+          set -euo pipefail
+          python -u capture_catalog.py 2>&1 | tee "$RUNNER_TEMP/radio-capture.log"
+          if grep -q 'WARNING: no overlap' "$RUNNER_TEMP/radio-capture.log"; then
+            echo "::warning::No overlap with previous radio history; possible missing plays."
           fi
+      - name: Commit and push changes
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- catalog
+          if git diff --cached --quiet; then
+            echo "No changes." >> "$GITHUB_STEP_SUMMARY"
+          else
+            git commit -m "Update historical catalog"
+            git pull --rebase origin master
+            git push origin HEAD:master
+          fi
+          echo "Successful completion (UTC): $(date -u +%FT%TZ)" >> "$GITHUB_STEP_SUMMARY"
