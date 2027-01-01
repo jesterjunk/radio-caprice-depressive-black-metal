@@ -4,7 +4,7 @@ run-name: "Capture radio tracklist (${{ github.event_name }})"
 on:
   workflow_dispatch:
   schedule:
-    - cron: "18 * * * *" # every 1 hour (UTC)
+    - cron: "42 * * * *" # every 1 hour (UTC)
   push:
     branches: [master]
     paths:
