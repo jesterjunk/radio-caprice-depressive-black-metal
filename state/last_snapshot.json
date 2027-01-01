@@ -2,6 +2,10 @@
   "server_timezone": "Europe/Moscow",
   "tracks": [
     [
+      "2027-01-01 10:13:49",
+      "Ekove Efrits -  Hills Of Ashes"
+    ],
+    [
       "2027-01-01 10:02:50",
       "Xasthur - Doomed By Howling Winds"
     ],
@@ -76,10 +80,6 @@
     [
       "2027-01-01 07:23:56",
       "Hated - If Shaken they will Fall into the Mouths of Devourers"
-    ],
-    [
-      "2027-01-01 07:20:07",
-      "Xasthur - Horizon of Plastic Caskets"
     ]
   ]
 }
