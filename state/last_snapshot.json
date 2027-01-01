@@ -2,6 +2,18 @@
   "server_timezone": "Europe/Moscow",
   "tracks": [
     [
+      "2027-01-01 11:05:48",
+      "Original Sin - Original Sin II"
+    ],
+    [
+      "2027-01-01 10:57:59",
+      "Dreariness - Somnium"
+    ],
+    [
+      "2027-01-01 10:50:38",
+      "Coldworld - This Empty Life"
+    ],
+    [
       "2027-01-01 10:40:30",
       "Talv - Hymn for a Desolate Celestial Body"
     ],
@@ -68,18 +80,6 @@
     [
       "2027-01-01 08:57:55",
       "Zakhm - Whisper For Her"
-    ],
-    [
-      "2027-01-01 08:53:08",
-      "Xasthur - Spell Within The Winds"
-    ],
-    [
-      "2027-01-01 08:40:28",
-      "Hermo?r - Grav"
-    ],
-    [
-      "2027-01-01 08:32:51",
-      "Diminishing Light - As If To Pursue The Darkness Above"
     ]
   ]
 }
